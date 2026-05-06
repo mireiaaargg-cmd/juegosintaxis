@@ -1,0 +1,192 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Juego de Sintaxis PRO</title>
+
+<style>
+body{
+  font-family: Arial;
+  background: linear-gradient(135deg,#ff7e5f,#feb47b);
+  text-align:center;
+  color:white;
+}
+
+.card{
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:20px;
+  max-width:600px;
+  margin:40px auto;
+}
+
+button{
+  display:block;
+  width:90%;
+  margin:6px auto;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:#eee;
+}
+
+.correcto{ background:#4CAF50; color:white; }
+.incorrecto{ background:#e74c3c; color:white; }
+
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Juego de Sintaxis</h1>
+
+<div class="card">
+  <h2 id="oracion"></h2>
+  <p id="pregunta"></p>
+  <div id="opciones"></div>
+  <p id="explicacion"></p>
+  <p id="puntos"></p>
+</div>
+
+<script>
+
+// sonidos
+let sonidoBien = new Audio("https://www.soundjay.com/buttons/sounds/button-4.mp3");
+let sonidoMal = new Audio("https://www.soundjay.com/buttons/sounds/button-10.mp3");
+
+// preguntas (5 oraciones, varias preguntas por oración)
+let preguntas = [
+
+{
+oracion:"Cuando llegues, llámame porque te necesito.",
+pregunta:"¿Qué tipo de subordinada es 'Cuando llegues'?",
+opciones:["subordinada sustantiva","subordinada adverbial de tiempo","coordinada copulativa"],
+correcta:"subordinada adverbial de tiempo",
+explicacion:"Indica una circunstancia temporal → subordinada adverbial propia de tiempo."
+},
+
+{
+oracion:"Cuando llegues, llámame porque te necesito.",
+pregunta:"¿Qué tipo de oración es 'porque te necesito'?",
+opciones:["subordinada adverbial causal","coordinada adversativa","subordinada sustantiva"],
+correcta:"subordinada adverbial causal",
+explicacion:"Introduce causa mediante 'porque'."
+},
+
+{
+oracion:"Quiero que vengas conmigo.",
+pregunta:"¿Qué tipo de subordinada es 'que vengas conmigo'?",
+opciones:["sustantiva de CD","adjetiva","adverbial"],
+correcta:"sustantiva de CD",
+explicacion:"Funciona como complemento directo del verbo 'quiero'."
+},
+
+{
+oracion:"Juan estudia y María trabaja.",
+pregunta:"¿Qué tipo de coordinación hay?",
+opciones:["copulativa","adversativa","disyuntiva"],
+correcta:"copulativa",
+explicacion:"Se unen con 'y', suma de acciones."
+},
+
+{
+oracion:"El libro que compré es interesante.",
+pregunta:"¿Qué tipo de subordinada es 'que compré'?",
+opciones:["adjetiva especificativa","sustantiva","adverbial"],
+correcta:"adjetiva especificativa",
+explicacion:"Modifica al sustantivo 'libro'."
+},
+
+{
+oracion:"Aunque llueva, iremos al parque.",
+pregunta:"¿Qué tipo de subordinada es 'Aunque llueva'?",
+opciones:["concesiva","causal","temporal"],
+correcta:"concesiva",
+explicacion:"Indica una dificultad que no impide la acción."
+},
+
+{
+oracion:"Pedro vino pero se fue pronto.",
+pregunta:"¿Qué tipo de coordinación es?",
+opciones:["adversativa","copulativa","disyuntiva"],
+correcta:"adversativa",
+explicacion:"'Pero' introduce oposición."
+},
+
+{
+oracion:"Dime si vienes mañana.",
+pregunta:"¿Qué tipo de subordinada es 'si vienes mañana'?",
+opciones:["sustantiva interrogativa indirecta","adjetiva","adverbial"],
+correcta:"sustantiva interrogativa indirecta",
+explicacion:"Introduce una pregunta indirecta."
+}
+
+];
+
+let indice = 0;
+let puntos = 0;
+
+function cargar(){
+  let p = preguntas[indice];
+  oracion.innerText = p.oracion;
+  pregunta.innerText = p.pregunta;
+  opciones.innerHTML = "";
+  explicacion.innerText = "";
+
+  p.opciones.forEach(op=>{
+    let btn = document.createElement("button");
+    btn.innerText = op;
+
+    btn.onclick = function(){
+      comprobar(btn, op);
+    };
+
+    opciones.appendChild(btn);
+  });
+}
+
+function comprobar(btn, respuesta){
+  let p = preguntas[indice];
+  let botones = opciones.querySelectorAll("button");
+
+  botones.forEach(b=>b.disabled=true);
+
+  if(respuesta === p.correcta){
+    btn.classList.add("correcto");
+    sonidoBien.play();
+    puntos++;
+  }else{
+    btn.classList.add("incorrecto");
+    sonidoMal.play();
+
+    botones.forEach(b=>{
+      if(b.innerText === p.correcta){
+        b.classList.add("correcto");
+      }
+    });
+  }
+
+  explicacion.innerText = p.explicacion;
+  puntosText.innerText = "Puntos: " + puntos;
+
+  setTimeout(()=>{
+    indice++;
+    if(indice < preguntas.length){
+      cargar();
+    }else{
+      document.querySelector(".card").innerHTML =
+        "<h2>🎉 Fin del juego</h2><p>Puntuación: "+puntos+"</p>";
+    }
+  },2000);
+}
+
+cargar();
+
+</script>
+
+</body>
+</html>
+```
